@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Little Letter for you</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Open+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-grad-1: #fff5f7;
+      --bg-grad-2: #f4eeff;
+      --bg-grad-3: #fffaf0;
+      --card-bg: rgba(255, 253, 250, 0.92);
+      --card-border: rgba(244, 219, 228, 0.85);
+      --accent-primary: #e58ca8;
+      --accent-secondary: #b69ef0;
+      --accent-soft: #fce8ef;
+      --text-main: #4a3f46;
+      --text-muted: #84747e;
+      --envelope-body: #fbe4ec;
+      --envelope-flap: #f6d1de;
+      --envelope-inner: #f1bfd1;
+      --seal-bg: #d97294;
+      --aurora-1: rgba(255, 198, 218, 0.55);
+      --aurora-2: rgba(218, 198, 255, 0.48);
+      --aurora-3: rgba(255, 226, 200, 0.5);
+      --orb-1: rgba(242, 165, 193, 0.36);
+      --orb-2: rgba(196, 175, 248, 0.34);
+      --orb-3: rgba(255, 212, 186, 0.38);
+      --sparkle-1: #e58ca8;
+      --sparkle-2: #b69ef0;
+    }
+
+    body[data-theme="lavender"] {
+      --bg-grad-1: #f5f0ff;
+      --bg-grad-2: #edf4ff;
+      --bg-grad-3: #fcfaff;
+      --card-bg: rgba(253, 251, 255, 0.92);
+      --card-border: rgba(218, 206, 245, 0.85);
+      --accent-primary: #9d84e8;
+      --accent-secondary: #8ab4f8;
+      --accent-soft: #efe9fe;
+      --text-main: #3e3a4d;
+      --text-muted: #76708a;
+      --envelope-body: #ebe3fc;
+      --envelope-flap: #ded1fa;
+      --envelope-inner: #cfc0f5;
+      --seal-bg: #8c6fe0;
+      --aurora-1: rgba(202, 184, 255, 0.55);
+      --aurora-2: rgba(176, 210, 255, 0.5);
+      --aurora-3: rgba(235, 205, 255, 0.45);
+      --orb-1: rgba(174, 152, 245, 0.36);
+      --orb-2: rgba(154, 195, 252, 0.35);
+      --orb-3: rgba(220, 188, 250, 0.35);
+      --sparkle-1: #9d84e8;
+      --sparkle-2: #8ab4f8;
+    }
+
+    body[data-theme="peach"] {
+      --bg-grad-1: #fff6ed;
+      --bg-grad-2: #fff0f3;
+      --bg-grad-3: #fffdf5;
+      --card-bg: rgba(255, 253, 248, 0.92);
+      --card-border: rgba(247, 218, 198, 0.85);
+      --accent-primary: #e89674;
+      --accent-secondary: #f2b588;
+      --accent-soft: #fdece2;
+      --text-main: #4c3e37;
+      --text-muted: #877369;
+      --envelope-body: #fce8da;
+      --envelope-flap: #f7d7c1;
+      --envelope-inner: #efc6aa;
+      --seal-bg: #dc7f59;
+      --aurora-1: rgba(255, 206, 174, 0.56);
+      --aurora-2: rgba(255, 196, 210, 0.46);
+      --aurora-3: rgba(255, 234, 186, 0.52);
+      --orb-1: rgba(245, 174, 140, 0.36);
+      --orb-2: rgba(248, 184, 198, 0.34);
+      --orb-3: rgba(252, 216, 162, 0.38);
+      --sparkle-1: #e89674;
+      --sparkle-2: #f2b588;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Open Sans', sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(135deg, var(--bg-grad-1) 0%, var(--bg-grad-2) 50%, var(--bg-grad-3) 100%);
+      background-size: 200% 200%;
+      animation: gradientDrift 18s ease infinite;
+      overflow-x: hidden;
+      transition: background 0.6s ease, color 0.4s ease;
+    }
+
+    @keyframes gradientDrift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .font-editorial {
+      font-family: 'Fraunces', serif;
+    }
+
+    .font-handwritten {
+      font-family: 'Caveat', cursive;
+    }
+
+    /* Enhanced Dreamy Live Wallpaper Layers */
+    .live-wallpaper {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .aurora-layer {
+      position: absolute;
+      inset: -25%;
+      background:
+        radial-gradient(ellipse 55% 45% at 22% 28%, var(--aurora-1), transparent 70%),
+        radial-gradient(ellipse 50% 55% at 78% 32%, var(--aurora-2), transparent 72%),
+        radial-gradient(ellipse 60% 45% at 52% 80%, var(--aurora-3), transparent 70%);
+      filter: blur(42px);
+      animation: auroraFlow 22s ease-in-out infinite alternate;
+      will-change: transform;
+      transition: background 0.8s ease;
+    }
+
+    @keyframes auroraFlow {
+      0% {
+        transform: translate3d(-3%, -2%, 0) rotate(0deg) scale(1);
+      }
+      50% {
+        transform: translate3d(3%, 2.5%, 0) rotate(4deg) scale(1.06);
+      }
+      100% {
+        transform: translate3d(-1.5%, 4%, 0) rotate(-3deg) scale(1.02);
+      }
+    }
+
+    .parallax-layer {
+      position: absolute;
+      inset: -40px;
+    }
+
+    .bokeh-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(36px);
+      opacity: 0.85;
+      animation: orbDrift ease-in-out infinite alternate;
+      will-change: transform;
+      transition: background 0.8s ease;
+    }
+
+    .bokeh-orb-1 {
+      width: min(52vw, 440px);
+      height: min(52vw, 440px);
+      top: -6%;
+      left: -6%;
+      background: radial-gradient(circle, var(--orb-1) 0%, transparent 72%);
+      animation-duration: 16s;
+    }
+
+    .bokeh-orb-2 {
+      width: min(48vw, 400px);
+      height: min(48vw, 400px);
+      top: 18%;
+      right: -8%;
+      background: radial-gradient(circle, var(--orb-2) 0%, transparent 72%);
+      animation-duration: 20s;
+      animation-delay: -5s;
+    }
+
+    .bokeh-orb-3 {
+      width: min(56vw, 470px);
+      height: min(56vw, 470px);
+      bottom: -10%;
+      left: 16%;
+      background: radial-gradient(circle, var(--orb-3) 0%, transparent 72%);
+      animation-duration: 24s;
+      animation-delay: -9s;
+    }
+
+    .bokeh-orb-4 {
+      width: min(34vw, 270px);
+      height: min(34vw, 270px);
+      top: 48%;
+      left: 44%;
+      background: radial-gradient(circle, var(--orb-1) 0%, transparent 74%);
+      animation-duration: 18s;
+      animation-delay: -3s;
+    }
+
+    @keyframes orbDrift {
+      0% {
+        transform: translate3d(0, 0, 0) scale(0.96);
+      }
+      50% {
+        transform: translate3d(24px, -28px, 0) scale(1.06);
+      }
+      100% {
+        transform: translate3d(-20px, 20px, 0) scale(1);
+      }
+    }
+
+    /* Ambient floating sparkles/petals & twinkling stardust */
+    .ambient-particle {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(104vh) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      15% { opacity: 0.65; }
+      85% { opacity: 0.65; }
+      100% {
+        transform: translateY(-8vh) rotate(360deg) scale(1.08);
+        opacity: 0;
+      }
+    }
+
+    .stardust-dot {
+      position: absolute;
+      border-radius: 9999px;
+      background: #ffffff;
+      box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.85);
+      animation: twinkle ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% {
+        opacity: 0.12;
+        transform: scale(0.75);
+      }
+      50% {
+        opacity: 0.88;
+        transform: scale(1.25);
+      }
+    }
+
+    /* Envelope Wrapper & 3D Flap */
+    .envelope-stage {
+      perspective: 1400px;
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-stage.gliding-away {
+      opacity: 0;
+      transform: translateY(65px) scale(0.92);
+      pointer-events: none;
+    }
+
+    .envelope-box {
+      position: relative;
+      width: min(92vw, 390px);
+      height: 255px;
+      background: var(--envelope-inner);
+      border-radius: 18px;
+      box-shadow: 0 22px 48px -12px rgba(130, 95, 115, 0.18), 0 4px 16px rgba(255, 255, 255, 0.7) inset;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+      user-select: none;
+    }
+
+    .envelope-box:not(.is-opening):hover {
+      transform: translateY(-5px) scale(1.015);
+      box-shadow: 0 28px 56px -12px rgba(130, 95, 115, 0.24), 0 4px 18px rgba(255, 255, 255, 0.85) inset;
+    }
+
+    .envelope-box:not(.is-opening):active {
+      transform: scale(0.975);
+    }
+
+    /* Tactile press pulse when clicked */
+    .envelope-box.is-pressed {
+      transform: scale(0.965);
+    }
+
+    /* Letter peek slip inside envelope */
+    .envelope-letter-peek {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      bottom: 14px;
+      height: 82%;
+      background: linear-gradient(180deg, #ffffff 0%, #fffaf7 100%);
+      border: 1px solid rgba(244, 219, 228, 0.75);
+      border-radius: 14px;
+      padding: 20px 22px;
+      box-shadow: 0 6px 20px rgba(130, 95, 115, 0.08);
+      z-index: 2;
+      transform: translate3d(0, 0, 1px) scale(1);
+      transition:
+        transform 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.78s ease,
+        opacity 0.5s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      will-change: transform;
+    }
+
+    /* Stage 3: Paper glides smoothly upward out of pocket ONLY after top flap is fully open and behind */
+    .envelope-box.letter-rising .envelope-letter-peek {
+      transform: translate3d(0, -135px, 1px) scale(1.04);
+      box-shadow: 0 22px 45px rgba(130, 95, 115, 0.16);
+    }
+
+    /* Envelope front pockets (always stay in front of the lower portion of the rising letter) */
+    .envelope-pocket-left {
+      position: absolute;
+      inset: 0;
+      background: var(--envelope-body);
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+      border-radius: 18px;
+      z-index: 3;
+      transform: translateZ(2px);
+      pointer-events: none;
+    }
+
+    .envelope-pocket-right {
+      position: absolute;
+      inset: 0;
+      background: var(--envelope-body);
+      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+      border-radius: 18px;
+      z-index: 3;
+      transform: translateZ(2px);
+      pointer-events: none;
+    }
+
+    .envelope-pocket-bottom {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, var(--envelope-flap) 0%, var(--envelope-body) 100%);
+      clip-path: polygon(0 100%, 50% 46%, 100% 100%);
+      border-radius: 18px;
+      z-index: 4;
+      transform: translateZ(3px);
+      filter: drop-shadow(0 -3px 6px rgba(120, 85, 100, 0.06));
+      pointer-events: none;
+    }
+
+    /* Top flap with smooth 3D hinge */
+    .envelope-top-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58%;
+      background: var(--envelope-flap);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-top-left-radius: 18px;
+      border-top-right-radius: 18px;
+      transform-origin: top center;
+      transform: translateZ(4px) rotateX(0deg);
+      backface-visibility: visible;
+      transition: transform 0.56s cubic-bezier(0.32, 0.72, 0, 1), filter 0.56s ease;
+      z-index: 5;
+      filter: drop-shadow(0 5px 8px rgba(120, 85, 100, 0.12));
+      pointer-events: none;
+    }
+
+    .envelope-box.flap-open .envelope-top-flap {
+      transform: translateZ(4px) rotateX(180deg);
+      filter: drop-shadow(0 -2px 4px rgba(120, 85, 100, 0.05));
+    }
+
+    /* Once flap finishes opening, drop it in both z-index and 3D Z-space behind the letter paper */
+    .envelope-box.flap-behind .envelope-top-flap {
+      z-index: 1;
+      transform: translateZ(-2px) rotateX(180deg);
+    }
+
+    /* Wax Seal + Golden-Rose Glow Burst */
+    .wax-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate3d(-50%, -50%, 6px) scale(1);
+      width: 62px;
+      height: 62px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.35), transparent 60%), var(--seal-bg);
+      box-shadow: 0 6px 16px rgba(140, 65, 90, 0.3), inset 0 2px 4px rgba(255,255,255,0.45), inset 0 -3px 6px rgba(80, 25, 45, 0.25);
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff9fb;
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.28s ease, box-shadow 0.32s ease;
+    }
+
+    .wax-seal::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(255, 224, 200, 0.85) 0%, rgba(235, 152, 180, 0.45) 55%, transparent 75%);
+      opacity: 0;
+      transform: scale(0.6);
+      pointer-events: none;
+    }
+
+    .envelope-box:not(.is-opening):hover .wax-seal {
+      transform: translate3d(-50%, -50%, 6px) scale(1.08);
+    }
+
+    .envelope-box.seal-dissolving .wax-seal {
+      opacity: 0;
+      transform: translate3d(-50%, -50%, 6px) scale(0.45);
+      box-shadow: 0 0 28px 10px rgba(245, 185, 205, 0.7);
+      pointer-events: none;
+    }
+
+    .envelope-box.seal-dissolving .wax-seal::after {
+      animation: sealGlowBurst 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes sealGlowBurst {
+      0% {
+        opacity: 0.95;
+        transform: scale(0.75);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(2.1);
+      }
+    }
+
+    /* Opened Letter Card */
+    .letter-card-wrapper {
+      opacity: 0;
+      transform: translateY(34px) scale(0.92);
+      pointer-events: none;
+      transition:
+        opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
+    }
+
+    .letter-card-wrapper.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .retro-window-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 26px 65px -15px rgba(115, 85, 105, 0.15), 0 1px 0 rgba(255, 255, 255, 0.92) inset;
+      border-radius: 26px;
+      overflow: hidden;
+    }
+
+    /* Stage 4: Staggered Reveal for Greeting, Paragraphs, and Sign-off */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(10px);
+      transition:
+        opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
+    }
+
+    .reveal-item.is-shown {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Photo Modal */
+    .photo-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(58, 44, 53, 0.42);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .photo-modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .photo-modal-card {
+      background: #fffdfb;
+      border: 1.5px solid var(--card-border);
+      border-radius: 24px;
+      box-shadow: 0 28px 60px -12px rgba(70, 45, 60, 0.28);
+      max-width: min(92vw, 420px);
+      width: 100%;
+      padding: 1rem;
+      transform: translateY(16px) scale(0.95);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .photo-modal-backdrop.is-open .photo-modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Subtle Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(180, 150, 165, 0.3);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body data-theme="blush" class="min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 relative">
+
+  <!-- Multi-Layered Dreamy Live Wallpaper -->
+  <div class="live-wallpaper" aria-hidden="true">
+    <div class="aurora-layer"></div>
+    <div class="parallax-layer">
+      <div class="bokeh-orb bokeh-orb-1"></div>
+      <div class="bokeh-orb bokeh-orb-2"></div>
+      <div class="bokeh-orb bokeh-orb-3"></div>
+      <div class="bokeh-orb bokeh-orb-4"></div>
+    </div>
+    <div class="parallax-layer">
+      <div id="stardust-container"></div>
+      <div id="ambient-container"></div>
+    </div>
+  </div>
+
+  <!-- STAGE 1: Sealed Interactive Envelope -->
+  <main id="envelope-stage" class="envelope-stage flex flex-col items-center justify-center text-center z-10 my-auto">
+    <p id="envelope-label" class="text-xs uppercase tracking-[0.22em] text-[#84747e] mb-5 font-medium animate-pulse transition-opacity duration-300">
+      A little Letter just for you
+    </p>
+
+    <div
+      id="envelope-box"
+      role="button"
+      tabindex="0"
+      aria-label="Open your letter"
+      class="envelope-box"
+    >
+      <!-- Inner Letter Preview Slip -->
+      <div class="envelope-letter-peek">
+        <span id="envelope-preview-greeting" class="font-handwritten text-2xl text-[#5c4b54]">To my favourite person</span>
+        <div class="w-12 h-0.5 rounded-full bg-[#f0d5df] my-2"></div>
+      </div>
+
+      <!-- Envelope Flaps -->
+      <div class="envelope-pocket-left"></div>
+      <div class="envelope-pocket-right"></div>
+      <div class="envelope-pocket-bottom"></div>
+      <div class="envelope-top-flap"></div>
+
+      <!-- Wax Seal -->
+      <div class="wax-seal">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+    </div>
+  </main>
+
+  <!-- STAGE 2: Unfolded Digital Letter Card -->
+  <section
+    id="letter-stage"
+    aria-hidden="true"
+    class="letter-card-wrapper hidden w-full max-w-xl z-10 my-6 sm:my-10"
+  >
+    <article class="retro-window-card">
+      <!-- Letter Paper Body -->
+      <div class="px-6 py-8 sm:px-11 sm:py-10">
+        <!-- Greeting -->
+        <h1
+          id="display-greeting"
+          class="reveal-item font-handwritten text-3xl sm:text-4xl font-semibold text-[#4a3f46] mb-6"
+        >
+          To my favourite person
+        </h1>
+
+        <!-- Paragraphs Container -->
+        <div
+          id="display-body"
+          class="space-y-4 text-[15.5px] sm:text-[16.5px] leading-[1.82] text-[#4a3f46] font-normal"
+        >
+          <!-- Populated cleanly via JS -->
+        </div>
+
+        <!-- Integrated Sign-off (Part of the letter flow, no divider lines) -->
+        <div id="display-signoff-block" class="reveal-item mt-6">
+          <p
+            id="display-signoff"
+            class="font-handwritten text-2xl sm:text-3xl font-semibold text-[#5a4852] leading-snug"
+          >
+            Always here for you.
+          </p>
+          <p
+            id="display-signature"
+            class="font-handwritten text-xl sm:text-2xl font-medium text-[#75616c] mt-0.5"
+          >
+            - your favourite stupid, kamal
+          </p>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- Photo Modal for "See this" -->
+  <div id="photo-modal" class="photo-modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="photo-modal-card relative">
+      <button
+        id="close-photo-modal"
+        type="button"
+        aria-label="Close photo"
+        class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-white/90 text-[#6e5a64] hover:text-[#4a3f46] shadow-sm flex items-center justify-center transition"
+      >
+        ✕
+      </button>
+      <div class="overflow-hidden rounded-2xl bg-[#fdf4f7] flex items-center justify-center min-h-[220px]">
+        <img
+          id="emotionally-devastated-img"
+          src="photo.jpg"
+          alt="Me right now"
+          class="w-full h-auto max-h-[72vh] object-contain rounded-2xl"
+          onerror="this.onerror=null; this.src='https://placehold.co/600x700/fce8ef/84747e?text=errorrrr';"
+        />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Letter Configuration
+     */
+    const LETTER_DATA = {
+      theme: "blush",
+      greeting: "To my favourite person",
+      paragraphs: [
+        `Please don’t be this hard on yourself. I care about you so much, and it genuinely hurts seeing you talk about yourself like that when you’re already going through so much. Wanting to go soft on yourself and take things little by little is not making excuses, you’re just completely drained right now, and forcing everything onto yourself all at once isn't going to fix anything.`,
+        `Do you remember? You once told me how your parents are like, "We are here, it's okay if you fail, just don't be stressed," and that they didn't send you there just to stress yourself out. Hold onto that right now. You don't have to carry all of this like your entire worth depends on it.`,
+        `And about your mentor yesterday… honestly, it reminds me of those movie scenes where a mentor actually loves the work, sees real potential, and wants the absolute best out of someone, so instead of praising it, they call it trash just to trigger you and push you to your limits. She has no idea what you're going through right now. If she knew how heavy everything feels for you at the moment, there's no way she would be pushing you like that.`,
+        `I'm right here with you through all of this, okay? Just take it one tiny step at a time, breathe, and let yourself recover properly without beating yourself up. You'll get through this, and I'm not going anywhere.`,
+        `You’re going to have a great day today. And I’m waiting for you to get better so we can scroll through reels together, be silly, and I’m really looking forward to reading a gay book together… LET’S DO IT DUHH.`,
+        `-If you think there’s anything else that you wanna add to this message, feel free to let me know.`
+      ],
+      finalPrefix: `Yeah i did used ai to sentence correctly with no grammatical errors, and to polish my messy sentences. But i did 90% of the writing tho. Wanna see how emotionally devastated I am for you? `,
+      linkLabel: `See this`,
+      signoff: "Always here for you.",
+      signature: "- your favourite stupid, kamal"
+    };
+
+    // DOM Elements
+    const envelopeStage = document.getElementById("envelope-stage");
+    const envelopeLabel = document.getElementById("envelope-label");
+    const envelopeBox = document.getElementById("envelope-box");
+    const letterStage = document.getElementById("letter-stage");
+
+    const displayGreeting = document.getElementById("display-greeting");
+    const envelopePreviewGreeting = document.getElementById("envelope-preview-greeting");
+    const displayBody = document.getElementById("display-body");
+    const displaySignoffBlock = document.getElementById("display-signoff-block");
+    const displaySignoff = document.getElementById("display-signoff");
+    const displaySignature = document.getElementById("display-signature");
+
+    const photoModal = document.getElementById("photo-modal");
+    const closePhotoModalBtn = document.getElementById("close-photo-modal");
+
+    /**
+     * Opens and closes the photo modal.
+     */
+    function openPhotoModal(e) {
+      if (e) e.preventDefault();
+      photoModal.classList.add("is-open");
+      photoModal.setAttribute("aria-hidden", "false");
+    }
+
+    function closePhotoModal() {
+      photoModal.classList.remove("is-open");
+      photoModal.setAttribute("aria-hidden", "true");
+    }
+
+    /**
+     * Renders the letter content safely into paragraphs and applies theme.
+     */
+    function renderLetter() {
+      document.body.setAttribute("data-theme", LETTER_DATA.theme);
+      displayGreeting.textContent = LETTER_DATA.greeting;
+      envelopePreviewGreeting.textContent = LETTER_DATA.greeting;
+      displaySignoff.textContent = LETTER_DATA.signoff;
+      displaySignature.textContent = LETTER_DATA.signature;
+
+      displayBody.innerHTML = "";
+
+      LETTER_DATA.paragraphs.forEach((text) => {
+        const pEl = document.createElement("p");
+        pEl.className = "reveal-item";
+        pEl.textContent = text;
+        displayBody.appendChild(pEl);
+      });
+
+      // Final paragraph with clickable "See this" link
+      const finalP = document.createElement("p");
+      finalP.className = "reveal-item";
+      finalP.appendChild(document.createTextNode(LETTER_DATA.finalPrefix));
+
+      const seeThisLink = document.createElement("a");
+      seeThisLink.href = "photo.jpg";
+      seeThisLink.textContent = LETTER_DATA.linkLabel;
+      seeThisLink.className = "font-semibold underline decoration-2 underline-offset-4 text-[#d16b8c] hover:text-[#b54e70] transition cursor-pointer";
+      seeThisLink.addEventListener("click", openPhotoModal);
+
+      finalP.appendChild(seeThisLink);
+      displayBody.appendChild(finalP);
+    }
+
+    /**
+     * Multi-Stage Choreography for Envelope-to-Letter Opening
+     * Ensures the top flap unfolds completely and tucks behind before the letter paper rises out of the pocket.
+     */
+    function openEnvelope() {
+      if (envelopeBox.classList.contains("is-opening")) return;
+      envelopeBox.classList.add("is-opening");
+
+      // Stage 1 (0ms - 250ms): Tactile press + seal dissolves with soft glow burst
+      envelopeBox.classList.add("is-pressed");
+      envelopeLabel.style.opacity = "0";
+
+      setTimeout(() => {
+        envelopeBox.classList.remove("is-pressed");
+        envelopeBox.classList.add("seal-dissolving");
+      }, 90);
+
+      // Stage 2 (170ms - 730ms): Top triangular flap unfolds completely in 3D while letter stays tucked inside
+      setTimeout(() => {
+        envelopeBox.classList.add("flap-open");
+      }, 170);
+
+      // Once flap is fully rotated open (730ms), move it behind the letter slip in both z-index and 3D Z-depth
+      setTimeout(() => {
+        envelopeBox.classList.add("flap-behind");
+      }, 730);
+
+      // Stage 3 (760ms+): Only AFTER the top flap is behind, slide the letter paper smoothly up out of the front pocket
+      setTimeout(() => {
+        envelopeBox.classList.add("letter-rising");
+      }, 760);
+
+      // Glide envelope away and crossfade into the full letter card
+      setTimeout(() => {
+        envelopeStage.classList.add("gliding-away");
+      }, 1120);
+
+      setTimeout(() => {
+        envelopeStage.classList.add("hidden");
+        letterStage.classList.remove("hidden");
+        letterStage.setAttribute("aria-hidden", "false");
+        void letterStage.offsetWidth;
+        letterStage.classList.add("is-visible");
+
+        // Stage 4: Gentle staggered cascade for greeting, paragraphs, and sign-off
+        const revealItems = letterStage.querySelectorAll(".reveal-item");
+        revealItems.forEach((item, index) => {
+          setTimeout(() => {
+            item.classList.add("is-shown");
+          }, 120 + index * 95);
+        });
+      }, 1420);
+    }
+
+    /**
+     * Spawns gentle floating pastel sparkles and twinkling stardust (no cursor parallax).
+     */
+    function initLiveWallpaper() {
+      const container = document.getElementById("ambient-container");
+      const stardustContainer = document.getElementById("stardust-container");
+
+      const symbols = ["✦", "♡", "·", "✧", "✿"];
+      const particleCount = 18;
+
+      for (let i = 0; i < particleCount; i++) {
+        const el = document.createElement("span");
+        el.className = "ambient-particle text-xs sm:text-sm select-none";
+        el.textContent = symbols[i % symbols.length];
+        el.style.left = `${Math.random() * 96 + 2}%`;
+        el.style.color = i % 2 === 0 ? "var(--sparkle-1)" : "var(--sparkle-2)";
+        el.style.animationDuration = `${15 + Math.random() * 14}s`;
+        el.style.animationDelay = `${-Math.random() * 20}s`;
+        container.appendChild(el);
+      }
+
+      const starCount = 26;
+      for (let i = 0; i < starCount; i++) {
+        const dot = document.createElement("span");
+        dot.className = "stardust-dot";
+        const size = `${2 + Math.random() * 2.5}px`;
+        dot.style.width = size;
+        dot.style.height = size;
+        dot.style.left = `${Math.random() * 98 + 1}%`;
+        dot.style.top = `${Math.random() * 98 + 1}%`;
+        dot.style.animationDuration = `${3 + Math.random() * 4.5}s`;
+        dot.style.animationDelay = `${-Math.random() * 6}s`;
+        stardustContainer.appendChild(dot);
+      }
+    }
+
+    // Event Listeners
+    envelopeBox.addEventListener("click", openEnvelope);
+    envelopeBox.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openEnvelope();
+      }
+    });
+
+    closePhotoModalBtn.addEventListener("click", closePhotoModal);
+    photoModal.addEventListener("click", (e) => {
+      if (e.target === photoModal) closePhotoModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && photoModal.classList.contains("is-open")) {
+        closePhotoModal();
+      }
+    });
+
+    // Initialize on load
+    window.addEventListener("DOMContentLoaded", () => {
+      renderLetter();
+      initLiveWallpaper();
+    });
+  </script>
+</body>
+</html>
